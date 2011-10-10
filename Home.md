@@ -4,4 +4,4 @@ Welcome to the PseudoHikiParser wiki!
 
 PseudoHikiParser is a converter of texts written in a [Hiki](http://hikiwiki.org/) like notation, into html or other formats. 
 
-Currently, only the part of inline parser is implemented.
+Currently, only a part of inline parser is implemented.

@@ -7,8 +7,8 @@ PseudoHikiParser is a converter of texts written in a [Hiki](http://hikiwiki.org
 I am writing this tool with following objectives in mind,
 
 * add some additional features that doesn't exist in the original Hiki
-** make it more line oriented
-** allow to assign ids to elements such as headings
+ * make it more line oriented
+ * allow to assign ids to elements such as headings
 * support several formats other than HTML
 
 And, it would not be compatible with the original Hiki.

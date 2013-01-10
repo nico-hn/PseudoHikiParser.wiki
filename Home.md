@@ -41,7 +41,5 @@ will be rendered as
 ```
 ### Not Implemented Yet
 
-
-
 ## License
 I haven't yet decided the terms and conditions for the reuse and redistribution, but consider adopting a dual-licensed style. And one of them will be BSD 2-clause license or MIT license.

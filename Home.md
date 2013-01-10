@@ -4,11 +4,11 @@ Welcome to the PseudoHikiParser wiki!
 
 PseudoHikiParser is a converter of texts written in a [Hiki](http://hikiwiki.org/en/) like notation, into html or other formats. 
 
-Currently, only a limited range of notations can be converted into HTML4 XHTML1.0.
+Currently, only a limited range of notations can be converted into HTML4 or XHTML1.0.
 
 I am writing this tool with following objectives in mind,
 
-* add some additional features that doesn't exist in the original Hiki
+* provide some additional features that doesn't exist in the original Hiki
  * make the notation more line oriented
  * allow to assign ids to elements such as headings
 * support several formats other than HTML
@@ -34,7 +34,7 @@ will be rendered as
 </h2>
 <ul>
 <li id="LIST_ID">list
-
+</li>
 </ul>
 <!-- end of section -->
 </div>

@@ -18,7 +18,7 @@ And, it would not be compatible with the original Hiki notation.
 
 ## Additional Features
 ### Already Implemented
-
+#### Assigning ids
 If you add [name_of_id], just after the marks that denote heading or list type items, it becomes the id attribute of resulting html elements. Below is an example.
 
 ```

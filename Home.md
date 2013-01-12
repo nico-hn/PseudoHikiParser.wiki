@@ -29,14 +29,14 @@ If you add [name_of_id], just after the marks that denote heading or list type i
 will be rendered as
 
 ```html
-<div class="section">
+<div class="section h2">
 <h2 id="HEADING_ID">heading
 </h2>
 <ul>
 <li id="LIST_ID">list
 </li>
 </ul>
-<!-- end of section -->
+<!-- end of section h2 -->
 </div>
 ```
 ### Not Implemented Yet

@@ -16,6 +16,29 @@ I am writing this tool with following objectives in mind,
 
 And, it would not be compatible with the original Hiki notation.
 
+## License
+I haven't yet decided the terms and conditions for the reuse and redistribution, but consider adopting a dual-licensed style. And one of them will be BSD 2-clause license or MIT license.
+
+## Development status of features from the original [Hiki notation](http://hikiwiki.org/en/TextFormattingRules.html)
+
+* Paragraphs - Usable
+* Links
+ * WikiNames - Not supported (and would never be)
+ * Linking to other Wiki pages - Not supported as well
+ * Linking to an arbitrary URL - Partly supported
+* Preformatted text - Usable
+* Text decoration - Partly supported
+ * Currently, there is no means to escape tags for inline decorations.
+ * The notation with backquote tags(``) for inline literals is not supported.
+* Headings - Usable
+* Horizontal lines - Usable
+* Lists - Usable
+* Quotations - Usable
+* Definitions - Usable
+* Tables - Usable
+* Comments - Usable
+* Plugins - Not support (and will not be compatible with the original one)
+
 ## Additional Features
 ### Already Implemented
 #### Assigning ids
@@ -41,5 +64,3 @@ will be rendered as
 ```
 ### Not Implemented Yet
 
-## License
-I haven't yet decided the terms and conditions for the reuse and redistribution, but consider adopting a dual-licensed style. And one of them will be BSD 2-clause license or MIT license.

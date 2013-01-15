@@ -25,8 +25,8 @@ I haven't yet decided the terms and conditions for the reuse and redistribution,
 * Links
  * WikiNames - Not supported (and would never be)
  * Linking to other Wiki pages - Not supported as well
- * Linking to an arbitrary URL - Partly supported
-* Preformatted text - Implemented, but still buggy
+ * Linking to an arbitrary URL - Maybe usable
+* Preformatted text - Usable
 * Text decoration - Partly supported
  * Currently, there is no means to escape tags for inline decorations.
  * The notation with backquote tags(``) for inline literals is not supported.
@@ -37,7 +37,7 @@ I haven't yet decided the terms and conditions for the reuse and redistribution,
 * Definitions - Usable
 * Tables - Usable
 * Comments - Usable
-* Plugins - Not support (and will not be compatible with the original one)
+* Plugins - Not supported (and will not be compatible with the original one)
 
 ## Additional Features
 ### Already Implemented

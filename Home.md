@@ -28,7 +28,7 @@ I haven't yet decided the terms and conditions for the reuse and redistribution,
  * Linking to an arbitrary URL - Maybe usable
 * Preformatted text - Usable
 * Text decoration - Partly supported
- * Currently, there is no means to escape tags for inline decorations.
+ * Currently, there is no means of escaping tags for inline decorations.
  * The notation with backquote tags(``) for inline literals is not supported.
 * Headings - Usable
 * Horizontal lines - Usable

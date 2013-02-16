@@ -16,6 +16,9 @@ I am writing this tool with following objectives in mind,
 
 And, it would not be compatible with the original Hiki notation.
 
+### Sample
+[a sample text](https://github.com/hashimoto-naoki/PseudoHikiParser/blob/develop/samples/wikipage.txt) in Hiki notation and [a result of conversion](http://htmlpreview.github.com/?https://github.com/hashimoto-naoki/PseudoHikiParser/blob/develop/samples/wikipage.html)
+
 ## License
 I haven't yet decided the terms and conditions for the reuse and redistribution, but consider adopting a dual-licensed style. And one of them will be BSD 2-clause license or MIT license.
 

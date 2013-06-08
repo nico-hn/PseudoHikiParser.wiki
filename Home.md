@@ -47,10 +47,6 @@ I haven't yet decided the terms and conditions for the reuse and redistribution,
 #### Assigning ids
 If you add [name_of_id], just after the marks that denote heading or list type items, it becomes the id attribute of resulting html elements. Below is an example.
 
-### Partly Implemented
-#### A visitor that removes markups and returns plain texts
-
-
 ```
 !![heading_id]heading
 
@@ -69,5 +65,10 @@ will be rendered as
 <!-- end of section h2 -->
 </div>
 ```
+
+### Partly Implemented
+#### A visitor that removes markups and returns plain texts
+
+
 ### Not Implemented Yet
 

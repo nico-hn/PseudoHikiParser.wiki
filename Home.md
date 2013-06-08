@@ -68,7 +68,7 @@ will be rendered as
 
 ### Partly Implemented
 #### A visitor that removes markups and returns plain texts
-It is currently available only in the [develop branch](https://github.com/hashimoto-naoki/PseudoHikiParser/tree/develop). Below are examples
+The visitor, [PlainTextFormat](https://github.com/hashimoto-naoki/PseudoHikiParser/blob/develop/lib/pseudohiki/plaintextformat.rb) is currently available only in the [develop branch](https://github.com/hashimoto-naoki/PseudoHikiParser/tree/develop). Below are examples
 
 ```
 :tel:03-xxxx-xxxx

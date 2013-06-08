@@ -68,7 +68,19 @@ will be rendered as
 
 ### Partly Implemented
 #### A visitor that removes markups and returns plain texts
+It is currently available only in the [develop branch](https://github.com/hashimoto-naoki/PseudoHikiParser/tree/develop). Below are examples
 
+```
+:tel:03-xxxx-xxxx
+::03-yyyy-yyyy
+:fax:03-xxxx-xxxx
+```
+will be rendered as
 
+```
+tel:	03-xxxx-xxxx
+	03-yyyy-yyyy
+fax:	03-xxxx-xxxx
+```
 ### Not Implemented Yet
 

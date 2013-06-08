@@ -82,5 +82,25 @@ tel:	03-xxxx-xxxx
 	03-yyyy-yyyy
 fax:	03-xxxx-xxxx
 ```
+
+And
+
+```
+||cell 1-1||>>cell 1-2,3,4||cell 1-5
+||cell 2-1||^>cell 2-2,3 3-2,3||cell 2-4||cell 2-5
+||cell 3-1||cell 3-4||cell 3-5
+||cell 4-1||cell 4-2||cell 4-3||cell 4-4||cell 4-5
+```
+will be rendered as
+
+```
+cell 1-1	cell 1-2,3,4	==	==	cell 1-5
+cell 2-1	cell 2-2,3 3-2,3	==	cell 2-4	cell 2-5
+cell 3-1	||	||	cell 3-4	cell 3-5
+cell 4-1	cell 4-2	cell 4-3	cell 4-4	cell 4-5
+```
+
+
+
 ### Not Implemented Yet
 

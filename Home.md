@@ -99,7 +99,8 @@ cell 2-1	cell 2-2,3 3-2,3	==	cell 2-4	cell 2-5
 cell 3-1	||	||	cell 3-4	cell 3-5
 cell 4-1	cell 4-2	cell 4-3	cell 4-4	cell 4-5
 ```
-
+#### A visitor for HTML5
+The visitor, [Xhtml5Format](https://github.com/hashimoto-naoki/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L227) is currently available only in the [develop branch](https://github.com/hashimoto-naoki/PseudoHikiParser/tree/develop).
 
 
 ### Not Implemented Yet

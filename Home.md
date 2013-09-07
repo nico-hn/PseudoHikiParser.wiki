@@ -17,7 +17,7 @@ I am writing this tool with following objectives in mind,
 And, it would not be compatible with the original Hiki notation.
 
 ### Sample
-[a sample text](https://github.com/hashimoto-naoki/PseudoHikiParser/blob/develop/samples/wikipage.txt) in Hiki notation and [a result of conversion](http://htmlpreview.github.com/?https://github.com/hashimoto-naoki/PseudoHikiParser/blob/develop/samples/wikipage.html)
+[a sample text](https://github.com/nico-hn/PseudoHikiParser/blob/develop/samples/wikipage.txt) in Hiki notation and [a result of conversion](http://htmlpreview.github.com/?https://github.com/nico-hn/PseudoHikiParser/blob/develop/samples/wikipage.html)
 
 ## License
 I haven't yet decided the terms and conditions for the reuse and redistribution, but consider adopting a dual-licensed style. And one of them will be BSD 2-clause license or MIT license.
@@ -68,7 +68,7 @@ will be rendered as
 
 ### Partly Implemented
 #### A visitor that removes markups and returns plain texts
-The visitor, [PlainTextFormat](https://github.com/hashimoto-naoki/PseudoHikiParser/blob/develop/lib/pseudohiki/plaintextformat.rb) is currently available only in the [develop branch](https://github.com/hashimoto-naoki/PseudoHikiParser/tree/develop). Below are examples
+The visitor, [PlainTextFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/plaintextformat.rb) is currently available only in the [develop branch](https://github.com/nico-hn/PseudoHikiParser/tree/develop). Below are examples
 
 ```
 :tel:03-xxxx-xxxx
@@ -100,7 +100,7 @@ cell 3-1	||	||	cell 3-4	cell 3-5
 cell 4-1	cell 4-2	cell 4-3	cell 4-4	cell 4-5
 ```
 #### A visitor for HTML5
-The visitor, [Xhtml5Format](https://github.com/hashimoto-naoki/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L227) is currently available only in the [develop branch](https://github.com/hashimoto-naoki/PseudoHikiParser/tree/develop).
+The visitor, [Xhtml5Format](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L227) is currently available only in the [develop branch](https://github.com/nico-hn/PseudoHikiParser/tree/develop).
 
 
 ### Not Implemented Yet

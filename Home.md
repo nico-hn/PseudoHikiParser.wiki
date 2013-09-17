@@ -22,6 +22,53 @@ And, it would not be compatible with the original Hiki notation.
 ## License
 I haven't yet decided the terms and conditions for the reuse and redistribution, but consider adopting a dual-licensed style. And one of them will be BSD 2-clause license or MIT license.
 
+## Usage
+
+### pseudohiki2html.rb
+
+_Please note that pseudohiki2html.rb is currently provided as a showcase of PseudoHikiParser, and the options will be continuously changed at this stage of development_
+```
+bin/pseudohiki2html.rb <<TEXT
+!! The first heading
+The first paragraph
+TEXT
+```
+will return the following result to stdout:
+
+```html
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+  "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="en">
+<head>
+<meta content="en" http-equiv="Content-Language">
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+<meta content="text/javascript" http-equiv="Content-Script-Type">
+<title>-</title>
+<link href="default.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<div class="section h2">
+<h2> The first heading
+</h2>
+<p>
+The first paragraph
+</p>
+<!-- end of section h2 -->
+</div>
+</body>
+</html>
+```
+And if you specify a file name with `--output` option
+
+```
+bin/pseudohiki2html.rb --output first_example.html <<TEXT
+!! The first heading
+The first paragraph
+TEXT
+```
+the result will be saved in first_example.html.
+
+For more options, please try `pseudohiki2html.rb --help`
 ## Development status of features from the original [Hiki notation](http://hikiwiki.org/en/TextFormattingRules.html)
 
 * Paragraphs - Usable

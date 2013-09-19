@@ -26,7 +26,8 @@ I haven't yet decided the terms and conditions for the reuse and redistribution,
 
 ### pseudohiki2html.rb
 
-_Please note that pseudohiki2html.rb is currently provided as a showcase of PseudoHikiParser, and the options will be continuously changed at this stage of development_
+_Please note that pseudohiki2html.rb is currently provided as a showcase of PseudoHikiParser, and the options will be continuously changed at this stage of development._
+
 ```
 bin/pseudohiki2html.rb <<TEXT
 !! The first heading

@@ -25,7 +25,7 @@ I haven't yet decided the terms and conditions for the reuse and redistribution,
 ## Installation
 
 ```
-gem install pseudohikiparser
+gem install pseudohikiparser --pre
 ```
 
 ## Usage

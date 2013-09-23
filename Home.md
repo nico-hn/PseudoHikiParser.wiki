@@ -22,14 +22,24 @@ And, it would not be compatible with the original Hiki notation.
 ## License
 I haven't yet decided the terms and conditions for the reuse and redistribution, but consider adopting a dual-licensed style. And one of them will be BSD 2-clause license or MIT license.
 
+## Installation
+
+```
+gem install pseudohikiparser
+```
+
 ## Usage
 
 ### pseudohiki2html.rb
 
+After the installation of PseudoHikiParser, you could use a command, _pseudohiki2html.rb_.
+
 _Please note that pseudohiki2html.rb is currently provided as a showcase of PseudoHikiParser, and the options will be continuously changed at this stage of development._
 
+Typing the following lines at the command prompt:
+
 ```
-bin/pseudohiki2html.rb <<TEXT
+pseudohiki2html.rb <<TEXT
 !! The first heading
 The first paragraph
 TEXT
@@ -59,7 +69,7 @@ The first paragraph
 </body>
 </html>
 ```
-And if you specify a file name with `--output` option
+And if you specify a file name with `--output` option:
 
 ```
 bin/pseudohiki2html.rb --output first_example.html <<TEXT
@@ -70,6 +80,40 @@ TEXT
 the result will be saved in first_example.html.
 
 For more options, please try `pseudohiki2html.rb --help`
+
+### module PseudoHiki
+
+If you save the lines below as a ruby script and execute it:
+
+```
+#!/usr/bin/env ruby
+
+require 'pseudohikiparser'
+
+plain = <<TEXT
+!! The first heading
+The first paragraph
+TEXT
+
+tree = PseudoHiki::BlockParser.parse(plain.lines.to_a)
+html = PseudoHiki::HtmlFormat.format(tree)
+puts html
+```
+you will get the following output:
+
+```
+<div class="section h2">
+<h2> The first heading
+</h2>
+<p>
+The first paragraph
+</p>
+<!-- end of section h2 -->
+</div>
+```
+
+Other than PseudoHiki::HtmlFormat, you can choose PseudoHiki::XhtmlFormat, PseudoHiki::Xhtml5Format, PseudoHiki::PlainTextFormat.
+
 ## Development status of features from the original [Hiki notation](http://hikiwiki.org/en/TextFormattingRules.html)
 
 * Paragraphs - Usable
@@ -152,4 +196,3 @@ The visitor, [Xhtml5Format](https://github.com/nico-hn/PseudoHikiParser/blob/dev
 
 
 ### Not Implemented Yet
-

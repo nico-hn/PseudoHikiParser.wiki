@@ -72,7 +72,7 @@ The first paragraph
 And if you specify a file name with `--output` option:
 
 ```
-bin/pseudohiki2html.rb --output first_example.html <<TEXT
+pseudohiki2html.rb --output first_example.html <<TEXT
 !! The first heading
 The first paragraph
 TEXT

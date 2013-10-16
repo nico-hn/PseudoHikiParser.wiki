@@ -23,7 +23,9 @@ and [another result of conversion](http://htmlpreview.github.com/?https://github
 You will find those samples in [develop branch](https://github.com/nico-hn/PseudoHikiParser/tree/develop/samples).
 
 ## License
-I haven't yet decided the terms and conditions for the reuse and redistribution, but consider adopting a dual-licensed style. And one of them will be BSD 2-clause license or MIT license.
+BSD 2-Clause License
+<del>I haven't yet decided the terms and conditions for the reuse and redistribution, but consider adopting a dual-licensed style. And one of them will be BSD 2-clause license or MIT license.</del>
+(It seems bothersome for me to manage a dual-licensed script.)
 
 ## Installation
 

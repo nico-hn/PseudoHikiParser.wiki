@@ -85,6 +85,18 @@ the result will be saved in first_example.html.
 
 For more options, please try `pseudohiki2html.rb --help`
 
+#### Incompatible changes
+
+From version 0.0.0.9, command line options are renamed as follows:
+
+|old name       |new name         |note                                                       |
+|---------------|-----------------|-----------------------------------------------------------|
+|-f             |-F               |'-f' is now used as the short version of '--format-version'|
+|-h             |-f               |'-h' is now used as the short version of '--help'          |
+|--html\_version|--format-version |other formats than html should be supported                |
+|--encoding     |--format-encoding|'--encoding' is now used as the long version of '-E' option|
+|-              |--encoding       |now same as '-E' option of MRI                             |
+
 ### module PseudoHiki
 
 If you save the lines below as a ruby script and execute it:
@@ -127,8 +139,8 @@ Other than PseudoHiki::HtmlFormat, you can choose PseudoHiki::XhtmlFormat, Pseud
   * Linking to an arbitrary URL - Maybe usable
 * Preformatted text - Usable
 * Text decoration - Partly supported
-  * Currently, there is no means of escaping tags for inline decorations.
-  * The notation with backquote tags(``) for inline literals is not supported.
+  * Means of escaping tags for inline decorations is only experimetal.
+  * The notation for inline literals by backquote tags(``) is converted into not \<tt\> element but \<code\> element.
 * Headings - Usable
 * Horizontal lines - Usable
 * Lists - Usable
@@ -253,6 +265,21 @@ The first paragraph
 |header 1|header 2|
 |--------|--------|
 |_cell 1_|cell2   |
+```
+
+### Experimental
+
+Tags for inline decorations are escaped when they are enclosed in plugin tags:
+
+```
+For example, {{''}} and {{==}} can be escaped.
+And {{ {}} and {{} }} should be rendered as two left curly braces and two right curly braces respectively.
+```
+
+will be rendered as
+```
+For example, '' or == can be escaped.
+And {{ and }} sould be rendered as two left curly braces and two right curly braces respectively.
 ```
 
 ### Not Implemented Yet

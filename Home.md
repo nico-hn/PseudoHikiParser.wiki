@@ -209,7 +209,7 @@ cell 4-1	cell 4-2	cell 4-3	cell 4-4	cell 4-5
 ```
 #### A visitor for HTML5
 
-The visitor, [Xhtml5Format](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L222) is currently available only in the [develop branch](https://github.com/nico-hn/PseudoHikiParser/tree/develop).
+The visitor, [Xhtml5Format](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L238) is currently available only in the [develop branch](https://github.com/nico-hn/PseudoHikiParser/tree/develop).
 
 #### A visitor for (Git Flavored) Markdown
 
@@ -269,6 +269,8 @@ The first paragraph
 
 ### Experimental
 
+#### Escaping tags for inline decorations
+
 Tags for inline decorations are escaped when they are enclosed in plugin tags:
 
 ```
@@ -277,9 +279,37 @@ And {{ {}} and {{} }} should be rendered as two left curly braces and two right 
 ```
 
 will be rendered as
+
 ```
 For example, '' or == can be escaped.
 And {{ and }} sould be rendered as two left curly braces and two right curly braces respectively.
 ```
 
+#### Decorator for blocks
+
+By lines that begin with '//@', you can assign certain attributes to its succeeding block.
+
+For example,
+
+```
+//@class[class_name]
+!!A section with a class name
+
+paragraph
+```
+
+will be renderes as
+
+```html
+<div class="class_name">
+<h2>A section with a class name
+</h2>
+<p>
+paragraph
+</p>
+<!-- end of class_name -->
+</div>
+```
+
 ### Not Implemented Yet
+

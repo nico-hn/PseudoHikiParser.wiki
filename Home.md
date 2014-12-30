@@ -2,9 +2,7 @@ Welcome to the PseudoHikiParser wiki!
 
 ## About PseudoHikiParser
 
-PseudoHikiParser is a converter of texts written in a [Hiki](http://hikiwiki.org/en/) like notation, into html or other formats. 
-
-Currently, only a limited range of notations can be converted into HTML4 or XHTML1.0.
+PseudoHikiParser is a converter of texts written in a [Hiki](http://hikiwiki.org/en/) like notation, into HTML or other formats. 
 
 I am writing this tool with following objectives in mind,
 
@@ -16,17 +14,23 @@ I am writing this tool with following objectives in mind,
 
 And, it would not be compatible with the original Hiki notation.
 
-### Samples
-[A sample text](https://github.com/nico-hn/PseudoHikiParser/blob/develop/samples/wikipage.txt) in Hiki notation and [a result of conversion](http://htmlpreview.github.com/?https://github.com/nico-hn/PseudoHikiParser/blob/develop/samples/wikipage.html), [another result of conversion](http://htmlpreview.github.com/?https://github.com/nico-hn/PseudoHikiParser/blob/develop/samples/wikipage_with_toc.html) and [yet another result](http://htmlpreview.github.com/?https://github.com/nico-hn/PseudoHikiParser/blob/develop/samples/wikipage_html5_with_toc.html).
-
-You will find those samples in [develop branch](https://github.com/nico-hn/PseudoHikiParser/tree/develop/samples).
-
 ## License
+
 BSD 2-Clause License
-<del>I haven't yet decided the terms and conditions for the reuse and redistribution, but consider adopting a dual-licensed style. And one of them will be BSD 2-clause license or MIT license.</del>
+
+~~I haven't yet decided the terms and conditions for the reuse and redistribution, but consider adopting a dual-licensed style.~~
+
+~~And one of them will be BSD 2-clause license or MIT license.~~
+
 (It seems bothersome for me to manage a dual-licensed script.)
 
 ## Installation
+
+```
+gem install pseudohikiparser
+```
+
+or if you also want to try out experimental features,
 
 ```
 gem install pseudohikiparser --pre
@@ -34,13 +38,26 @@ gem install pseudohikiparser --pre
 
 ## Usage
 
+### Samples
+
+* [A sample text](https://github.com/nico-hn/PseudoHikiParser/blob/develop/samples/wikipage.txt) in Hiki notation
+
+And results of conversion
+
+* [HTML 4.01](http://htmlpreview.github.com/?https://github.com/nico-hn/PseudoHikiParser/blob/develop/samples/wikipage.html)
+* [XHTML 1.0](http://htmlpreview.github.com/?https://github.com/nico-hn/PseudoHikiParser/blob/develop/samples/wikipage_with_toc.html)
+* [HTML5](http://htmlpreview.github.com/?https://github.com/nico-hn/PseudoHikiParser/blob/develop/samples/wikipage_html5_with_toc.html)
+* [GFM](https://github.com/nico-hn/PseudoHikiParser/blob/develop/samples/wikipage.md)
+
+You will find these samples in [develop branch](https://github.com/nico-hn/PseudoHikiParser/tree/develop/samples).
+
 ### pseudohiki2html.rb
 
-After the installation of PseudoHikiParser, you could use a command: **pseudohiki2html.rb**.
+_(Please note that pseudohiki2html.rb is currently provided as a showcase of PseudoHikiParser, and the options will be continuously changed at this stage of development.)_
 
-_Please note that pseudohiki2html.rb is currently provided as a showcase of PseudoHikiParser, and the options will be continuously changed at this stage of development._
+After the installation of PseudoHikiParser, you can use a command: **pseudohiki2html.rb**.
 
-Typing the following lines at the command prompt:
+Type the following lines at the command prompt:
 
 ```
 pseudohiki2html.rb <<TEXT
@@ -48,7 +65,8 @@ pseudohiki2html.rb <<TEXT
 The first paragraph
 TEXT
 ```
-will return the following result to stdout:
+
+And it will return the following result to stdout:
 
 ```html
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
@@ -73,6 +91,7 @@ The first paragraph
 </body>
 </html>
 ```
+
 And if you specify a file name with `--output` option:
 
 ```
@@ -81,13 +100,14 @@ pseudohiki2html.rb --output first_example.html <<TEXT
 The first paragraph
 TEXT
 ```
-the result will be saved in first_example.html.
+
+the result will be saved in first\_example.html.
 
 For more options, please try `pseudohiki2html.rb --help`
 
 #### Incompatible changes
 
-From version 0.0.0.9, command line options are renamed as follows:
+From version 0.0.0.9.develop, command line options are renamed as follows:
 
 |old name       |new name         |note                                                       |
 |---------------|-----------------|-----------------------------------------------------------|
@@ -97,7 +117,9 @@ From version 0.0.0.9, command line options are renamed as follows:
 |--encoding     |--format-encoding|'--encoding' is now used as the long version of '-E' option|
 |-              |--encoding       |now same as '-E' option of MRI                             |
 
-### module PseudoHiki
+### class PseudoHiki::BlockParser
+
+A class method PseudoHiki::BlockParser.parse composes a syntax tree from its input, and a visitor class converts the tree into a certain format.
 
 If you save the lines below as a ruby script and execute it:
 
@@ -106,15 +128,16 @@ If you save the lines below as a ruby script and execute it:
 
 require 'pseudohikiparser'
 
-plain = <<TEXT
+hiki_text = <<TEXT
 !! The first heading
 The first paragraph
 TEXT
 
-tree = PseudoHiki::BlockParser.parse(plain.lines.to_a)
+tree = PseudoHiki::BlockParser.parse(hiki_text)
 html = PseudoHiki::HtmlFormat.format(tree)
 puts html
 ```
+
 you will get the following output:
 
 ```html
@@ -128,7 +151,37 @@ The first paragraph
 </div>
 ```
 
-Other than PseudoHiki::HtmlFormat, you can choose PseudoHiki::XhtmlFormat, PseudoHiki::Xhtml5Format, PseudoHiki::PlainTextFormat.
+In the example above, HtmlFormat is a visitor class that converts the parsed text into HTML 4.01 format.
+
+Other than HtmlFormat, XhtmlFormat, Xhtml5Format, PlainTextFormat and MarkDownFormat are available.
+
+### class PseudoHiki::Format
+
+If you don't need to reuse a tree parsed by PseudoHiki::BlockParser.parse, you can use following class methods of PseudoHiki::Format.
+
+|Method name |Result of conversion    |
+|------------|------------------------|
+|to\_html    |HTML 4.01               |
+|to\_xhtml   |XHTML 1.0               |
+|to\_html5   |HTML 5                  |
+|to\_plain   |plain text              |
+|to\_markdown|Markdown                |
+|to\_gfm     |Github Flavored Markdown|
+
+For example, the script below returns the same result as the example of [PseudoHiki::BlockParser](#class-pseudohikiblockparser)
+
+```ruby
+#!/usr/bin/env ruby
+
+require 'pseudohikiparser'
+
+hiki_text = <<TEXT
+!! The first heading
+The first paragraph
+TEXT
+
+puts PseudoHiki::Format.to_html(hiki_text)
+```
 
 ## Development status of features from the original [Hiki notation](http://rabbit-shocker.org/en/hiki.html)
 
@@ -139,7 +192,7 @@ Other than PseudoHiki::HtmlFormat, you can choose PseudoHiki::XhtmlFormat, Pseud
   * Linking to an arbitrary URL - Maybe usable
 * Preformatted text - Usable
 * Text decoration - Partly supported
-  * Means of escaping tags for inline decorations is only experimetal.
+  * Means of escaping tags for inline decorations is just experimetal.
   * The notation for inline literals by backquote tags(``) is converted into not \<tt\> element but \<code\> element.
 * Headings - Usable
 * Horizontal lines - Usable
@@ -151,15 +204,17 @@ Other than PseudoHiki::HtmlFormat, you can choose PseudoHiki::XhtmlFormat, Pseud
 * Plugins - Not supported (and will not be compatible with the original one)
 
 ## Additional Features
-### Already Implemented
-#### Assigning ids
-If you add [name_of_id], just after the marks that denote heading or list type items, it becomes the id attribute of resulting html elements. Below is an example.
+
+### Assigning ids
+
+If you add [name\_of\_id], just after the marks that denote heading or list type items, it becomes the id attribute of resulting html elements. Below is an example.
 
 ```
 !![heading_id]heading
 
 *[list_id]list
 ```
+
 will be rendered as
 
 ```html
@@ -174,102 +229,9 @@ will be rendered as
 </div>
 ```
 
-### Partly Implemented
-#### A visitor that removes markups and returns plain texts
-The visitor, [PlainTextFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/plaintextformat.rb) is currently available only in the [develop branch](https://github.com/nico-hn/PseudoHikiParser/tree/develop). Below are examples
+### Escaping tags for inline decorations
 
-```
-:tel:03-xxxx-xxxx
-::03-yyyy-yyyy
-:fax:03-xxxx-xxxx
-```
-will be rendered as
-
-```
-tel:	03-xxxx-xxxx
-	03-yyyy-yyyy
-fax:	03-xxxx-xxxx
-```
-
-And
-
-```
-||cell 1-1||>>cell 1-2,3,4||cell 1-5
-||cell 2-1||^>cell 2-2,3 3-2,3||cell 2-4||cell 2-5
-||cell 3-1||cell 3-4||cell 3-5
-||cell 4-1||cell 4-2||cell 4-3||cell 4-4||cell 4-5
-```
-will be rendered as
-
-```
-cell 1-1	cell 1-2,3,4	==	==	cell 1-5
-cell 2-1	cell 2-2,3 3-2,3	==	cell 2-4	cell 2-5
-cell 3-1	||	||	cell 3-4	cell 3-5
-cell 4-1	cell 4-2	cell 4-3	cell 4-4	cell 4-5
-```
-#### A visitor for HTML5
-
-The visitor, [Xhtml5Format](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L263) is currently available only in the [develop branch](https://github.com/nico-hn/PseudoHikiParser/tree/develop).
-
-#### A visitor for (Git Flavored) Markdown
-
-The visitor, [MarkDownFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/markdownformat.rb) too, is currently available only in the [develop branch](https://github.com/nico-hn/PseudoHikiParser/tree/develop/).
-
-It's just in experimental stage.
-
-The following are a sample script and its output:
-
-```ruby
-#!/usr/bin/env ruby
-
-require 'pseudohiki/markdownformat'
-
-md = PseudoHiki::MarkDownFormat.create
-gfm = PseudoHiki::MarkDownFormat.create(gfm_style: true)
-
-hiki = <<TEXT
-!! The first heading
-
-The first paragraph
-
-||!header 1||!header 2
-||''cell 1''||cell2
-
-TEXT
-
-tree = PseudoHiki::BlockParser.parse(hiki)
-md_text = md.format(tree).to_s
-gfm_text = gfm.format(tree).to_s
-puts md_text
-puts "===================="
-puts gfm_text
-```
-
-(You will get the following output.)
-
-```
-## The first heading
-
-The first paragraph
-
-<table>
-<tr><th>header 1</th><th>header 2</th></tr>
-<tr><td><em>cell 1</em></td><td>cell2</td></tr>
-</table>
-
-====================
-## The first heading
-
-The first paragraph
-
-|header 1|header 2|
-|--------|--------|
-|_cell 1_|cell2   |
-```
-
-### Experimental
-
-#### Escaping tags for inline decorations
+_(Please note that this is just an experimental feature.)_
 
 Tags for inline decorations are escaped when they are enclosed in plugin tags:
 
@@ -284,6 +246,27 @@ will be rendered as
 For example, '' or == can be escaped.
 And {{ and }} sould be rendered as two left curly braces and two right curly braces respectively.
 ```
+
+### Nesting of link tags
+
+If a link tag is nested inside another link tag, the outer tag is always treated as a link even when its url is for an image.
+
+So you can make a link from a thumbnail as in the following example.
+
+```
+[[[[thumbnail of an image|http://www.example.org/image_thumb.png]]|http://www.example.org/image.png]]
+```
+
+will be rendered as
+
+```html
+<a href="http://www.example.org/image.png"><img alt="thumbnail of an image" src="http://www.example.org/image_thumb.png">
+</a></p>
+```
+
+### Experimental
+
+The following feature is just experimental and available only in [develop branch](https://github.com/nico-hn/PseudoHikiParser/tree/develop).
 
 #### Decorator for blocks
 
@@ -313,3 +296,146 @@ paragraph
 
 ### Not Implemented Yet
 
+## Visitor classes
+
+Please note that some of the following classes are implemented partly or not tested well.
+
+### [HtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L8), [XhtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L263)
+
+Their class method (HtmlFormat|XhtmlFormat).format returns a tree of [HtmlElement](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/htmlelement.rb) objects, and you can traverse the tree as in the following example.
+
+```ruby
+#!/usr/bin/env ruby
+
+require 'pseudohikiparser'
+
+hiki_text = <<HIKI
+!! heading
+
+paragraph 1 that contains [[a link to a html file|http://www.example.org/example.html]]
+
+paragraph 2 that contains [[a link to a pdf file|http://www.example.org/example.pdf]]
+HIKI
+
+html = HtmlFormat.format(hiki_text)
+
+html.traverse do |elm|
+  if elm.kind_of? HtmlElement and elm.tagname == "a"
+    elm["class"] = "pdf" if /\.pdf\Z/o =~ elm["href"]
+  end
+end
+
+puts html.to_s
+```
+
+will print
+
+```html
+<div class="section h2">
+<h2> heading
+</h2>
+<p>
+paragraph 1 that contains <a href="http://www.example.org/example.html">a link to a html file</a>
+</p>
+<p>
+paragraph 2 that contains <a class="pdf" href="http://www.example.org/example.pdf">a link to a pdf file</a>
+</p>
+<!-- end of section h2 -->
+</div>
+```
+
+### [Xhtml5Format](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L268)
+
+This visitor is for HTML5.
+
+Currently there aren't many differences with [XhtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L263) exept for the treatment of \<section\> elements.
+
+### [PlainTextFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/plaintextformat.rb)  
+
+This visitor removes markups from its input and returns plain texts. Below are examples
+
+```
+:tel:03-xxxx-xxxx
+::03-yyyy-yyyy
+:fax:03-xxxx-xxxx
+```
+
+will be rendered as
+
+```
+tel:	03-xxxx-xxxx
+	03-yyyy-yyyy
+fax:	03-xxxx-xxxx
+```
+
+And
+
+```
+||cell 1-1||>>cell 1-2,3,4||cell 1-5
+||cell 2-1||^>cell 2-2,3 3-2,3||cell 2-4||cell 2-5
+||cell 3-1||cell 3-4||cell 3-5
+||cell 4-1||cell 4-2||cell 4-3||cell 4-4||cell 4-5
+```
+
+will be rendered as
+
+```
+cell 1-1	cell 1-2,3,4	==	==	cell 1-5
+cell 2-1	cell 2-2,3 3-2,3	==	cell 2-4	cell 2-5
+cell 3-1	||	||	cell 3-4	cell 3-5
+cell 4-1	cell 4-2	cell 4-3	cell 4-4	cell 4-5
+```
+
+### [MarkDownFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/markdownformat.rb)
+
+This visitor is for (Git Flavored) Markdown and just in experimental stage.
+
+The following are a sample script and its output:
+
+```ruby
+#!/usr/bin/env ruby
+
+require 'pseudohiki/markdownformat'
+
+md = PseudoHiki::MarkDownFormat.create
+gfm = PseudoHiki::MarkDownFormat.create(gfm_style: true)
+
+hiki = <<TEXT
+!! The first heading
+
+The first paragraph
+
+||!header 1||!header 2
+||''cell 1''||cell2
+
+TEXT
+
+tree = PseudoHiki::BlockParser.parse(hiki)
+md_text = md.format(tree).to_s
+gfm_text = gfm.format(tree).to_s
+puts md_text
+puts "--------------------"
+puts gfm_text
+```
+
+(You will get the following output.)
+
+```
+## The first heading
+
+The first paragraph
+
+<table>
+<tr><th>header 1</th><th>header 2</th></tr>
+<tr><td><em>cell 1</em></td><td>cell2</td></tr>
+</table>
+
+--------------------
+## The first heading
+
+The first paragraph
+
+|header 1|header 2|
+|--------|--------|
+|_cell 1_|cell2   |
+```

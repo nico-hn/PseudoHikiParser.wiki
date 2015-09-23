@@ -2,7 +2,7 @@ Welcome to the PseudoHikiParser wiki!
 
 ## About PseudoHikiParser
 
-PseudoHikiParser is a converter of texts written in a [Hiki](http://hikiwiki.org/en/) like notation, into HTML or other formats. 
+PseudoHikiParser is a converter of texts written in a [Hiki](https://github.com/hiki/hikidoc) like notation, into HTML, Markdown or other formats.
 
 I am writing this tool with following objectives in mind,
 
@@ -155,6 +155,45 @@ In the example above, HtmlFormat is a visitor class that converts the parsed tex
 
 Other than HtmlFormat, XhtmlFormat, Xhtml5Format, PlainTextFormat and MarkDownFormat are available.
 
+#### WikiNames
+
+If you want to use WikiNames, you have to pass an instance of PseudoHiki::AutoLink::[WikiName](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/autolink.rb#L11) as the argument of BlockParser.new or the second argument of BlockParser.parse.
+
+```ruby
+require 'pseudohiki/blockparser'
+require 'pseudohiki/htmlformat'
+require 'pseudohiki/autolink' # PseudoHiki::AutoLink::WikiName is defined in this file.
+
+text = <<TEXT
+a line with an ^EscapedWikiName and a WikiName.
+TEXT
+
+puts "--- with default options:"
+wiki_name_link = PseudoHiki::AutoLink::WikiName.new
+tree = PseudoHiki::BlockParser.parse(text, wiki_name_link)
+puts PseudoHiki::XhtmlFormat.format(tree)
+
+puts "--- when :escape_wiki_name option is set to true:"
+escape_wiki_name_link = PseudoHiki::AutoLink::WikiName.new({:escape_wiki_name => true})
+escaped_tree = PseudoHiki::BlockParser.parse(text, escape_wiki_name_link)
+puts PseudoHiki::XhtmlFormat.format(escaped_tree)
+```
+
+will print
+
+```
+--- with default options:
+<p>
+a line with an ^<a href="EscapedWikiName">EscapedWikiName</a> and a <a href="WikiName">WikiName</a>.
+</p>
+--- when :escape_wiki_name option is set to true:
+<p>
+a line with an EscapedWikiName and a <a href="WikiName">WikiName</a>.
+</p>
+```
+
+And if you don't like the default behavior, you may prepare a class/module that substitutes AutoLink::[WikiName](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/autolink.rb#L11).
+
 ### class PseudoHiki::Format
 
 If you don't need to reuse a tree parsed by PseudoHiki::BlockParser.parse, you can use following class methods of PseudoHiki::Format.
@@ -183,12 +222,12 @@ TEXT
 puts PseudoHiki::Format.to_html(hiki_text)
 ```
 
-## Development status of features from the original [Hiki notation](http://rabbit-shocker.org/en/hiki.html)
+## Development status of features from the original [Hiki notation](https://github.com/hiki/hikidoc/blob/master/TextFormattingRules.md)
 
 * Paragraphs - Usable
 * Links
-  * WikiNames - Not supported (and would never be)
-  * Linking to other Wiki pages - Not supported as well
+  * WikiNames - ~~Not supported (and would never be)~~ Provided as an option but not tested well
+  * Linking to other Wiki pages - Not supported
   * Linking to an arbitrary URL - Maybe usable
 * Preformatted text - Usable
 * Text decoration - Partly supported
@@ -261,12 +300,12 @@ will be rendered as
 
 ```html
 <a href="http://www.example.org/image.png"><img alt="thumbnail of an image" src="http://www.example.org/image_thumb.png">
-</a></p>
+</a>
 ```
 
 ### Experimental
 
-The following feature is just experimental and available only in [develop branch](https://github.com/nico-hn/PseudoHikiParser/tree/develop).
+The following features are just experimental and available only in [develop branch](https://github.com/nico-hn/PseudoHikiParser/tree/develop).
 
 #### Decorator for blocks
 
@@ -281,7 +320,7 @@ For example,
 paragraph
 ```
 
-will be renderes as
+will be rendered as
 
 ```html
 <div class="class_name">
@@ -294,13 +333,87 @@ paragraph
 </div>
 ```
 
+#### Defining sections
+
+When a certain part of a document is enclosed by `//@begin[section\_name]` and `//@end[section\_name]`, HtmlFormat and its subclasses will convert the tags into \<div\> or \<section\> elements with id or class attributes.
+
+```
+!! title
+
+paragraph 0
+
+//@begin[main-part]
+
+!!! main part subtitle 1
+
+paragraph 1
+
+!!! main part subtitle 2
+
+paragraph 2
+
+//@end[main-part]
+
+//@begin[additional-part]
+
+!!! additional part subtitle
+
+paragraph 3
+
+//@end[additional-part]
+
+```
+
+will be rendered as
+
+```html
+<div class="section h2">
+<h2> title
+</h2>
+<p>
+paragraph 0
+</p>
+<div class="section main-part">
+<div class="section h3">
+<h3> main part subtitle 1
+</h3>
+<p>
+paragraph 1
+</p>
+<!-- end of section h3 -->
+</div>
+<div class="section h3">
+<h3> main part subtitle 2
+</h3>
+<p>
+paragraph 2
+</p>
+<!-- end of section h3 -->
+</div>
+<!-- end of section main-part -->
+</div>
+<div class="section additional-part">
+<div class="section h3">
+<h3> additional part subtitle
+</h3>
+<p>
+paragraph 3
+</p>
+<!-- end of section h3 -->
+</div>
+<!-- end of section additional-part -->
+</div>
+<!-- end of section h2 -->
+</div>
+```
+
 ### Not Implemented Yet
 
 ## Visitor classes
 
 Please note that some of the following classes are implemented partly or not tested well.
 
-### [HtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L8), [XhtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L296)
+### [HtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L8), [XhtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L312)
 
 Their class method (HtmlFormat|XhtmlFormat).format returns a tree of [HtmlElement](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/htmlelement.rb) objects, and you can traverse the tree as in the following example.
 
@@ -344,11 +457,11 @@ paragraph 2 that contains <a class="pdf" href="http://www.example.org/example.pd
 </div>
 ```
 
-### [Xhtml5Format](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L301)
+### [Xhtml5Format](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L318)
 
 This visitor is for HTML5.
 
-Currently there aren't many differences with [XhtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L296) except for the handling of \<section\> elements.
+Currently there aren't many differences with [XhtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L312) except for the handling of \<section\> elements.
 
 ### [PlainTextFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/plaintextformat.rb)  
 
@@ -439,3 +552,15 @@ The first paragraph
 |--------|--------|
 |_cell 1_|cell2   |
 ```
+
+#### Limitations
+
+You can not convert malformed lists with this visitor class. That means list items must be nested hierarchically and if you skip a level in the sequence of items, the result of coversions will be corrupted.
+
+The following is an example of malformed list in which the first level is skipped:
+
+```
+**First item
+**Second item
+```
+

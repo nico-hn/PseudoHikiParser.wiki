@@ -2,7 +2,7 @@ Welcome to the PseudoHikiParser wiki!
 
 ## PseudoHikiParserとは
 
-PseudoHikiParserは[Hiki](https://github.com/hiki/hikidoc)に似た記法で書かれたテキストをHTML・Markdownその他のファイル形式に変換するコンバータです。
+PseudoHikiParserは[Hiki](https://github.com/hiki/hikidoc)に似た記法で書かれたテキストをパースし、HTML・Markdownその他のファイル形式に変換します。
 
 このツールは次の目的を念頭において作成中です。
 
@@ -29,7 +29,7 @@ gem install pseudohikiparser
 もし実験的な機能も試してみたければ、
 
 ```
-gem install pseudohikiparser --version 0.0.4.develop
+gem install pseudohikiparser --version 0.0.5.develop
 ```
 
 ## 使い方
@@ -47,16 +47,16 @@ gem install pseudohikiparser --version 0.0.4.develop
 
 このサンプルは[develop branch](https://github.com/nico-hn/PseudoHikiParser/tree/develop/samples)に置いてあります。
 
-### pseudohiki2html.rb
+### pseudohiki2html
 
-_(pseudohiki2html.rbは現時点ではPseudoHikiParserの利用例として提供されており、現段階ではオプションも継続的に変更されることにご注意ください。)_
+_(pseudohiki2htmlは現時点ではPseudoHikiParserの利用例として提供されており、現段階ではオプションも継続的に変更されることにご注意ください。)_
 
-インストールが終わると**pseudohiki2html.rb**というコマンドが使えるようになります。
+インストールが終わると**pseudohiki2html**というコマンドが使えるようになります。
 
 コマンドラインで次のように入力すると
 
 ```
-pseudohiki2html.rb <<TEXT
+pseudohiki2html <<TEXT
 !! The first heading
 The first paragraph
 TEXT
@@ -91,7 +91,7 @@ The first paragraph
 `--output`オプションを使ってファイル名を指定した場合は
 
 ```
-pseudohiki2html.rb --output first_example.html <<TEXT
+pseudohiki2html --output first_example.html <<TEXT
 !! The first heading
 The first paragraph
 TEXT
@@ -99,9 +99,11 @@ TEXT
 
 で、結果がfirst\_example.htmlに保存されます。
 
-その他のオプションについては`pseudohiki2html.rb --help`でご参照ください。
+その他のオプションについては`pseudohiki2html --help`でご参照ください。
 
 #### 非互換な変更
+
+version 0.0.4まで、コマンド名は`pseudohiki2html.rb`でした。
 
 version 0.0.0.9.developから、コマンドラインのオプション名を以下の通り変更しています。
 
@@ -409,7 +411,7 @@ paragraph 3
 
 以下のクラスのうちの一部は、部分的にしか実装されていないかテストが十分ではないことにご注意ください。
 
-### [HtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L8), [XhtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L312)
+### [HtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L8), [XhtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L320)
 
 これらのクラスのクラスメソッド(HtmlFormat|XhtmlFormat).formatは[HtmlElement](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/htmlelement.rb)オブジェクトを木にしたものを返すため、以下の例のように後から手を加えることができます。
 
@@ -453,11 +455,11 @@ paragraph 2 that contains <a class="pdf" href="http://www.example.org/example.pd
 </div>
 ```
 
-### [Xhtml5Format](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L318)
+### [Xhtml5Format](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L326)
 
 HTML5への変換用のVisitorクラスです。
 
-現時点では\<section\>要素の扱い以外に[XhtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L312)との違いは余りありません。
+現時点では\<section\>要素の扱い以外に[XhtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L320)との違いは余りありません。
 
 ### [PlainTextFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/plaintextformat.rb)  
 

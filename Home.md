@@ -2,7 +2,7 @@ Welcome to the PseudoHikiParser wiki!
 
 ## About PseudoHikiParser
 
-PseudoHikiParser is a converter of texts written in a [Hiki](https://github.com/hiki/hikidoc) like notation, into HTML, Markdown or other formats.
+PseudoHikiParser parses texts written in a [Hiki](https://github.com/hiki/hikidoc) like notation, and converts them into HTML, Markdown or other formats.
 
 I am writing this tool with following objectives in mind,
 
@@ -33,7 +33,7 @@ gem install pseudohikiparser
 or if you also want to try out experimental features,
 
 ```
-gem install pseudohikiparser --version 0.0.4.develop
+gem install pseudohikiparser --version 0.0.5.develop
 ```
 
 ## Usage
@@ -51,16 +51,16 @@ And results of conversion
 
 You will find these samples in [develop branch](https://github.com/nico-hn/PseudoHikiParser/tree/develop/samples).
 
-### pseudohiki2html.rb
+### pseudohiki2html
 
-_(Please note that pseudohiki2html.rb is currently provided as a showcase of PseudoHikiParser, and the options will be continuously changed at this stage of development.)_
+_(Please note that pseudohiki2html is currently provided as a showcase of PseudoHikiParser, and the options will be continuously changed at this stage of development.)_
 
-After the installation of PseudoHikiParser, you can use a command: **pseudohiki2html.rb**.
+After the installation of PseudoHikiParser, you can use a command: **pseudohiki2html**.
 
 Type the following lines at the command prompt:
 
 ```
-pseudohiki2html.rb <<TEXT
+pseudohiki2html <<TEXT
 !! The first heading
 The first paragraph
 TEXT
@@ -95,7 +95,7 @@ The first paragraph
 And if you specify a file name with `--output` option:
 
 ```
-pseudohiki2html.rb --output first_example.html <<TEXT
+pseudohiki2html --output first_example.html <<TEXT
 !! The first heading
 The first paragraph
 TEXT
@@ -103,9 +103,11 @@ TEXT
 
 the result will be saved in first\_example.html.
 
-For more options, please try `pseudohiki2html.rb --help`
+For more options, please try `pseudohiki2html --help`
 
 #### Incompatible changes
+
+Until version 0.0.4, the name of the command was `pseudohiki2html.rb`.
 
 From version 0.0.0.9.develop, command line options are renamed as follows:
 
@@ -413,7 +415,7 @@ paragraph 3
 
 Please note that some of the following classes are implemented partly or not tested well.
 
-### [HtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L8), [XhtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L312)
+### [HtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L8), [XhtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L320)
 
 Their class method (HtmlFormat|XhtmlFormat).format returns a tree of [HtmlElement](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/htmlelement.rb) objects, and you can traverse the tree as in the following example.
 
@@ -457,11 +459,11 @@ paragraph 2 that contains <a class="pdf" href="http://www.example.org/example.pd
 </div>
 ```
 
-### [Xhtml5Format](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L318)
+### [Xhtml5Format](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L326)
 
 This visitor is for HTML5.
 
-Currently there aren't many differences with [XhtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L312) except for the handling of \<section\> elements.
+Currently there aren't many differences with [XhtmlFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/htmlformat.rb#L320) except for the handling of \<section\> elements.
 
 ### [PlainTextFormat](https://github.com/nico-hn/PseudoHikiParser/blob/develop/lib/pseudohiki/plaintextformat.rb)  
 
@@ -555,7 +557,7 @@ The first paragraph
 
 #### Limitations
 
-You can not convert malformed lists with this visitor class. That means list items must be nested hierarchically and if you skip a level in the sequence of items, the result of coversions will be corrupted.
+You cannot convert malformed lists with this visitor class. That means list items must be nested hierarchically and if you skip a level in the sequence of items, the result of coversions will be corrupted.
 
 The following is an example of malformed list in which the first level is skipped:
 
